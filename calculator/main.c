@@ -2,17 +2,42 @@
 #include <stdlib.h>
 
 int main(void) {
+  char buffer[10];
   int a, b, res;
   char op;
 
   printf("Enter the first number: ");
-  scanf("%d", &a);
+  if (fgets(buffer, sizeof(buffer), stdin) != NULL) {
+    if (sscanf(buffer, "%d", &a) != 1) {
+      printf("Enter only 1 number.\n");
+      return EXIT_FAILURE;
+    }
+  } else {
+    printf("Read from stdin failed.\n");
+    return EXIT_FAILURE;
+  }
 
   printf("Enter ths second number: ");
-  scanf("%d", &b);
+  if (fgets(buffer, sizeof(buffer), stdin) != NULL) {
+    if (sscanf(buffer, "%d", &b) != 1) {
+      printf("Enter only 1 number.\n");
+      return EXIT_FAILURE;
+    }
+  } else {
+    printf("Read from stdin failed. \n");
+    return EXIT_FAILURE;
+  }
 
   printf("Enter the operator: ");
-  scanf("%s", &op);
+  if (fgets(buffer, sizeof(buffer), stdin) != NULL) {
+    if (sscanf(buffer, "%c", &op) != 1) {
+      printf("Enter only 1 operator.\n");
+      return EXIT_FAILURE;
+    }
+  } else {
+    printf("Reader from stdin failed.\n");
+    return EXIT_FAILURE;
+  }
 
   switch (op) {
   case '+':
@@ -34,5 +59,8 @@ int main(void) {
   default:
     printf("Error, unsupported operator entered.\n");
   }
+
+  printf("The result is: %d\n", res);
+
   return EXIT_SUCCESS;
 }
